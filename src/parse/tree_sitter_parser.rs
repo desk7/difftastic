@@ -764,6 +764,19 @@ pub(crate) fn from_language(language: guess::Language) -> TreeSitterConfig {
                 }],
             }
         }
+        Matlab => {
+            let language_fn = tree_sitter_matlab::LANGUAGE;
+            let language = tree_sitter::Language::new(language_fn);
+
+            TreeSitterConfig {
+                language: language.clone(),
+                atom_nodes: [].into_iter().collect(),
+                delimiter_tokens: vec![("{", "}"), ("[", "]"), ("(", ")")],
+                highlight_query: ts::Query::new(&language, tree_sitter_matlab::HIGHLIGHTS_QUERY)
+                    .unwrap(),
+                sub_languages: vec![],
+            }
+        }
         Newick => {
             let language_fn = tree_sitter_newick::LANGUAGE;
             let language = tree_sitter::Language::new(language_fn);
